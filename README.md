@@ -2,9 +2,9 @@
 
 Ride structured power intervals on a 24 km Dolomites-inspired loop. Interval Room pairs with a Bluetooth FTMS trainer, adjusts resistance as each interval begins, and saves your power trace to local SQLite history. You can also ride the full course with the built-in simulator. Workouts and scenery run offline.
 
-![A simulated Tempo 3 × 8 ride approaches the chapel in the limestone gorge. The rider is holding 163 W against a 164 W target.](docs/media/ridgeline-chapel.png)
+![A simulated Tempo 3 × 8 ride approaches the stone arches of the viaduct beneath the Dolomite peaks.](docs/media/ridgeline-viaduct.png)
 
-*The chapel approach at kilometre 5.34, twelve minutes into a simulated tempo workout.* [Square screenshot](docs/media/interval-room-linkedin.png)
+*The viaduct approach at 872 metres, 2:13 into a simulated Tempo 3 × 8 ride.* [Square screenshot](docs/media/interval-room-linkedin.png)
 
 Choose from nine bundled workouts, including a three-minute trainer check, or run a ramp or self-paced FTP test. During ordinary workouts, use the up and down arrows to change difficulty in five-percentage-point steps.
 
