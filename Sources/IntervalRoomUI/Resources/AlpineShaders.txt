@@ -1,0 +1,259 @@
+#include <metal_stdlib>
+using namespace metal;
+
+struct Camera {
+    float4x4 worldToClip;
+    float4x4 clipToWorld;
+    float4 eye;
+    float4x4 lightToClip;
+};
+
+struct Vertex {
+    float3 position;
+    float3 normal;
+    float4 paint;
+};
+
+struct GroundToFragment {
+    float4 position [[position]];
+    float3 world;
+    float3 local;
+    float3 normal;
+    float3 paint;
+    uint material [[flat]];
+};
+
+struct SkyToFragment {
+    float4 position [[position]];
+    float2 ndc;
+};
+
+float hash21(float2 p) {
+    uint2 cell = as_type<uint2>(int2(p));
+    uint h = cell.x * 0x94d049bbU ^ cell.y * 0x369dea0fU;
+    h = (h ^ (h >> 16)) * 0x45d9f3bU;
+    return float((h ^ (h >> 16)) & 0x00ffffffU) / 16777215.0;
+}
+
+float field(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash21(i), hash21(i + float2(1, 0)), u.x),
+               mix(hash21(i + float2(0, 1)), hash21(i + 1), u.x), u.y);
+}
+
+constant float3 sunlight = float3(0.68, 0.70, -0.22);
+constant float3 horizon = float3(0.45, 0.63, 0.73);
+
+vertex SkyToFragment scenicSkyVertex(uint id [[vertex_id]]) {
+    float2 ndc = float2(id == 1 ? 3.0 : -1.0, id == 2 ? 3.0 : -1.0);
+    return { float4(ndc, 1, 1), ndc };
+}
+
+fragment float4 scenicSky(SkyToFragment in [[stage_in]], constant Camera &camera [[buffer(1)]],
+                         texture2d<float> clouds [[texture(0)]], sampler art [[sampler(0)]]) {
+    float4 farPoint = camera.clipToWorld * float4(in.ndc, 0.998, 1.0);
+    float3 dir = normalize(farPoint.xyz / farPoint.w - camera.eye.xyz);
+    float2 uv = float2(0.48 + atan2(dir.x, dir.z) * 0.40, clamp(0.95 - asin(dir.y) * 1.50, 0.005, 0.98));
+    float3 painted = clouds.sample(art, uv).rgb;
+    return float4(mix(painted, float3(0.56,0.75,0.80), 0.09 + 0.30 * (1-smoothstep(-0.07,0.13,dir.y))), 1);
+}
+
+bool isFoliage(uint material) {
+    return material == 8 || material == 11;
+}
+
+float3 vertexPosition(Vertex v, float3 shift, float4 eye) {
+    float3 p = v.position + shift;
+    if (isFoliage(uint(v.paint.a))) {
+        float2 away = eye.xz - p.xz;
+        float2 right = float2(away.y, -away.x) / max(0.01, length(away));
+        // A travelling breeze bends tips while the trunk stays anchored.
+        float phase = dot(v.position.xz, float2(0.065, 0.037)) + eye.w * 610.0;
+        float bend = sin(phase) * 0.013 + sin(phase * 2.0 + v.paint.z * 5.0) * 0.006;
+        p.xz += float2(1, 0.36) * v.normal.y * bend;
+        p += float3(right.x * v.normal.x, v.normal.y, right.y * v.normal.x);
+    }
+    return p;
+}
+
+vertex GroundToFragment scenicGroundVertex(uint id [[vertex_id]],
+                                          const device Vertex *mesh [[buffer(0)]],
+                                          constant Camera &camera [[buffer(1)]],
+                                          constant float4 &shift [[buffer(2)]]) {
+    Vertex v = mesh[id];
+    float3 p = vertexPosition(v, shift.xyz, camera.eye);
+    return { camera.worldToClip * float4(p, 1), p, p - shift.xyz, v.normal, v.paint.rgb, uint(v.paint.a) };
+}
+
+struct ShadowVertex { float4 position [[position]]; float2 uv; uint kind [[flat]]; };
+
+vertex ShadowVertex scenicShadowVertex(uint id [[vertex_id]], const device Vertex *mesh [[buffer(0)]],
+                                      constant Camera &camera [[buffer(1)]], constant float4 &shift [[buffer(2)]]) {
+    Vertex v = mesh[id];
+    float3 p = vertexPosition(v, shift.xyz, camera.eye);
+    return { camera.lightToClip * float4(p, 1), v.paint.xy, uint(v.paint.a) };
+}
+fragment void scenicShadowFragment(ShadowVertex v [[stage_in]], texture2d<float> plants [[texture(0)]],
+                                  texture2d<float> shrubs [[texture(1)]]) {
+    constexpr sampler art(filter::linear, mip_filter::linear);
+    if (isFoliage(v.kind)) {
+        float alpha = v.kind == 11 ? shrubs.sample(art, v.uv).a : plants.sample(art, v.uv).a;
+        if (alpha < 0.41) { discard_fragment(); }
+    }
+}
+
+float directSun(float3 p, constant Camera &camera, depth2d<float> shadows) {
+    float3 projected = (camera.lightToClip * float4(p, 1)).xyz;
+    float2 uv = projected.xy * float2(0.5,-0.5) + 0.5;
+    constexpr sampler compare(coord::normalized, address::clamp_to_edge, filter::linear, compare_func::less_equal);
+    float coverage = 1 - smoothstep(0.78, 0.97, max(abs(projected.x),abs(projected.y)));
+    float visibility = shadows.sample_compare(compare, uv, projected.z - 0.0014);
+    return mix(1.0, visibility, coverage * step(0.0, projected.z) * step(projected.z, 1.0));
+}
+
+float3 cliffTexture(texture2d<float> stone, sampler material, float3 point, float3 normal) {
+    float3 weights = pow(abs(normal), 4.0);
+    weights /= max(0.001, weights.x + weights.y + weights.z);
+    float3 fromX = stone.sample(material, point.zy / 25.0).rgb;
+    float3 fromY = stone.sample(material, point.xz / 17.0).rgb;
+    float3 fromZ = stone.sample(material, point.xy / 25.0).rgb;
+    return fromX * weights.x + fromY * weights.y + fromZ * weights.z;
+}
+
+struct RockSample {
+    float3 color;
+    float2 relief;
+};
+
+RockSample sampleRock(texture2d<float> cliff, texture2d<float> relief, sampler stoneSampler,
+                      float2 plane, float2 phase, float weathering) {
+    float2 coarseUV = plane / float2(52.0, 39.0) + phase;
+    float2 detailUV = plane / float2(17.5, 13.3) - phase * 0.64 + float2(0.34, 0.61);
+    float3 coarse = cliff.sample(stoneSampler, coarseUV).rgb;
+    float3 detail = cliff.sample(stoneSampler, detailUV).rgb;
+    float2 reliefSlope = relief.sample(stoneSampler, coarseUV).rg * 2.0 - 1.0;
+    return { mix(coarse, detail, 0.21 + weathering * 0.38), reliefSlope };
+}
+
+fragment float4 scenicGround(GroundToFragment in [[stage_in]], constant Camera &camera [[buffer(1)]],
+                             texture2d<float> grass [[texture(0)]], texture2d<float> stone [[texture(1)]],
+                             texture2d<float> asphalt [[texture(2)]], texture2d<float> gravel [[texture(3)]],
+                             texture2d<float> cliff [[texture(4)]], texture2d<float> relief [[texture(5)]],
+                             texture2d<float> summits [[texture(6)]], texture2d<float> plants [[texture(7)]],
+                             depth2d<float> shadows [[texture(9)]], texture2d<float> shrubs [[texture(10)]],
+                             sampler material [[sampler(0)]], sampler stoneSampler [[sampler(1)]]) {
+    bool foliage = isFoliage(in.material);
+    if (foliage || in.material == 9) {
+        constexpr sampler art(filter::linear, mip_filter::linear, address::clamp_to_edge);
+        float4 texel = in.material == 9 ? summits.sample(art, in.paint.xy)
+            : (in.material == 11 ? shrubs.sample(art, in.paint.xy) : plants.sample(art, in.paint.xy));
+        if (texel.a < (foliage ? 0.37 : 0.22)) { discard_fragment(); }
+        float d = length(camera.eye.xyz - in.world);
+        float3 color = texel.rgb / max(0.32, texel.a) * in.paint.z;
+        if (foliage) { color *= mix(float3(0.42,0.52,0.67),float3(1),directSun(in.world,camera,shadows)); }
+        float air = 1-exp(-d / (foliage ? 2900.0 : 11200.0));
+        return float4(mix(color,float3(0.31,0.48,0.65),air),1);
+    }
+    float3 n = normalize(in.normal);
+    if ((in.material == 10 || in.material == 12) && dot(n, camera.eye.xyz - in.world) < 0) { n = -n; }
+    float3 world = in.local;
+    float3 towardEye = camera.eye.xyz - in.world;
+    float distance = length(towardEye);
+    float3 lightingNormal = n;
+    float broad = field(world.xz / 45.0);
+    float mottling = field(world.xz / 9.0);
+    float3 color = in.paint;
+
+    if (in.material == 0) {
+        float3 meadow = mix(float3(0.071, 0.175, 0.047), float3(0.49, 0.55, 0.108),
+                            smoothstep(0.22,0.77,broad * 0.68 + mottling * 0.32));
+        float3 gold = float3(0.38, 0.33, 0.144);
+        meadow = mix(meadow, gold, smoothstep(0.43, 0.88, mottling * 0.48 + broad * 0.64) * 0.49);
+        // Continuous offsets hide the scan's repeat while keeping its bedding roughly aligned.
+        float2 phase = float2(field(world.xz / 94.0 + 13.8), field(world.xz / 117.0 - 7.3)) * 1.45;
+        float stratifiedY = world.y + world.x * 0.034 - world.z * 0.021 + 12.0 * (phase.y - 0.7);
+        float strata = field(float2(stratifiedY / 22.0, (world.x + world.z) / 290.0));
+        float runoff = field(float2((world.x - world.z * 0.73) / 37.0, world.y / 138.0));
+        float weathering = field(world.xz / 63.0 + world.y / 244.0);
+        float steepness = 1.0 - n.y;
+        float exposed = smoothstep(0.095, 0.42, steepness + (broad - 0.46) * 0.16);
+        float scree = smoothstep(810.0, 1430.0, world.y + (runoff - 0.5) * 390.0) *
+                      smoothstep(0.018, 0.21, steepness) * 0.58;
+        float rockCover = max(exposed, scree);
+
+        // Project onto all three planes so steep walls use vertical UVs and the texture never follows mesh seams.
+        float3 weights = pow(abs(n), 5.0);
+        weights /= weights.x + weights.y + weights.z;
+        RockSample sideX = sampleRock(cliff, relief, stoneSampler, float2(world.z, -stratifiedY), phase, weathering);
+        RockSample topY = sampleRock(cliff, relief, stoneSampler, world.xz, phase.yx + 0.28, weathering);
+        RockSample sideZ = sampleRock(cliff, relief, stoneSampler, float2(world.x, -stratifiedY), phase + 0.51, weathering);
+        float3 scan = weights.x * sideX.color + weights.y * topY.color + weights.z * sideZ.color;
+        float gray = dot(scan, float3(0.2126, 0.7152, 0.0722));
+        float3 limestone = mix(float3(gray) * float3(0.94, 0.98, 1.04), scan, 0.25 + weathering * 0.16);
+        float bandLight = mix(0.74, 1.28, strata);
+        float3 rock = limestone * bandLight * mix(0.81, 1.19, runoff);
+
+        // For each plane the normal map's green channel points toward decreasing image rows.
+        float3 bump = weights.x * float3(0, sideX.relief.y, sideX.relief.x)
+                    + weights.y * float3(topY.relief.x, 0, -topY.relief.y)
+                    + weights.z * float3(sideZ.relief.x, sideZ.relief.y, 0);
+        float3 surfaceBump = bump - n * dot(n, bump);
+        float normalStrength = 0.90 * (1.0 - smoothstep(280.0, 2400.0, distance));
+        lightingNormal = normalize(n + surfaceBump * rockCover * normalStrength);
+
+        // Cross the fine grass grain with broader, rotated tussocks.
+        float2 grassUV = world.xz / 2.7;
+        float2 tussocks = float2(dot(grassUV, float2(0.8, 0.6)), dot(grassUV, float2(-0.6, 0.8)));
+        float3 blades = mix(grass.sample(material, grassUV).rgb,
+                            grass.sample(material, tussocks * 0.41 + phase).rgb, 0.32);
+        float veil = field(world.xz / 156.0);
+        float3 turf = mix(meadow, blades * float3(1.09,1.46,0.92), 0.76) *
+                      mix(float3(0.51,0.72,0.83),float3(1.36,1.19,0.93),smoothstep(0.24,0.71,veil));
+        color = mix(turf, rock, rockCover);
+        float snow = smoothstep(1180.0, 1580.0, world.y + (broad - 0.47) * 480.0) *
+                     smoothstep(0.42, 0.88, n.y + (mottling - 0.5) * 0.13);
+        color = mix(color, float3(0.76, 0.82, 0.80) * (0.87 + weathering * 0.19), snow);
+    } else if (in.material == 10) {
+        float3 face = cliffTexture(stone, material, world * 2.2 + float3(0,1.3 * broad,0), n);
+        float tier = field(float2((world.x+world.z)*0.27, world.y*0.95));
+        color = mix(in.paint.rgb, face * float3(1.15,1.01,0.96), 0.44) * (0.85+tier*0.29);
+    } else if (in.material == 12) {
+        float course = world.y / 0.38;
+        float along = (world.z + world.x * 0.32) / 0.87 + floor(course) * 0.5;
+        float2 edge = 0.5 - abs(fract(float2(along, course)) - 0.5);
+        float joint = smoothstep(0.015, 0.075, min(edge.x, edge.y));
+        float grain = field(world.xz * 2.0 + world.y);
+        color *= (0.83 + 0.22 * grain) * mix(0.70, 1.0, mix(joint, 1.0, smoothstep(18.0, 95.0, distance)));
+    } else if (in.material == 1) {
+        float3 surface = asphalt.sample(material, world.xz / 2.1).rgb;
+        color = mix(float3(0.15,0.17,0.205), surface * (0.79 + mottling * 0.31), 0.61);
+    } else if (in.material == 2) {
+        float brush = field(float2(world.x + world.z * 0.58, world.y * 3.1) * 1.45);
+        color *= 0.59 + brush * 0.37 + field(world.xz * 0.67 + world.y) * 0.37 + mottling * 0.24;
+    } else if (in.material == 3) {
+        float bedding = field(float2((world.x + world.z * 0.41) * 0.17, world.y * 1.3));
+        color = mix(color, cliffTexture(stone, material, world * 4.0, n), 0.58) * (0.84 + bedding * 0.32);
+    } else if (in.material == 5) {
+        color = mix(color, gravel.sample(material, world.xz / 2.9).rgb, 0.78) * (0.76 + mottling * 0.17);
+    }
+
+    float shade = saturate(dot(lightingNormal, normalize(sunlight)));
+    float floorLight = 0.39 + 0.81 * shade;
+    float3 light = color * (floorLight + broad * 0.06) * mix(float3(0.85, 0.97, 1.13), float3(1.14, 1.05, 0.92), shade);
+    if (in.material == 6) {
+        float reflection = pow(1.0 - saturate(dot(n, normalize(towardEye))), 3.0);
+        float ripple = field(world.xz * float2(0.35, 1.6));
+        float bank = field(world.xz / 66);
+        float3 water = mix(float3(0.024,0.18,0.20),float3(0.08,0.37,0.39),bank);
+        light = mix(water, float3(0.28,0.54,0.70), reflection * 0.63) * (0.95 + ripple * 0.11);
+    } else if (in.material == 7) {
+        light = color * (0.73 + shade * 0.31);
+    }
+    float sun = directSun(in.world,camera,shadows);
+    light *= mix(float3(0.40,0.49,0.65),float3(1.0),sun);
+    float fog = 1.0 - exp(-pow(distance / 4350.0, 1.29));
+    float3 distant = mix(float3(0.31, 0.47, 0.54), horizon, 0.57 + 0.43 * saturate((world.y - camera.eye.y) / 1200));
+    return float4(mix(light, distant, fog), 1.0);
+}

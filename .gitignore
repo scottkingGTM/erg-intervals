@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.sqlite*
+
+# Local ride audits, exports and signing credentials
+*.jsonl
+*.csv
+*.p12
+*.mobileprovision

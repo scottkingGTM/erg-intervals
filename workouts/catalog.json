@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "workouts": [
+    {
+      "id": "easy-spin",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 1500,
+      "steps": [
+        {
+          "seconds": 300,
+          "target": 50
+        },
+        {
+          "seconds": 900,
+          "target": 55
+        },
+        {
+          "seconds": 300,
+          "target": 45
+        }
+      ]
+    },
+    {
+      "id": "aerobic-base",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 2400,
+      "steps": [
+        {
+          "seconds": 420,
+          "target": 55
+        },
+        {
+          "seconds": 1680,
+          "target": 65
+        },
+        {
+          "seconds": 300,
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "aerobic-base-long",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 3300,
+      "steps": [
+        {
+          "seconds": 480,
+          "target": 55
+        },
+        {
+          "seconds": 2520,
+          "target": 65
+        },
+        {
+          "seconds": 300,
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "tempo-3x8",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 2580,
+      "steps": [
+        {
+          "seconds": 480,
+          "target": 55
+        },
+        {
+          "seconds": 480,
+          "target": 82
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 480,
+          "target": 82
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 480,
+          "target": 82
+        },
+        {
+          "seconds": 300,
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "threshold-3x8",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 2700,
+      "steps": [
+        {
+          "seconds": 600,
+          "target": 60
+        },
+        {
+          "seconds": 480,
+          "target": 95
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 480,
+          "target": 95
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 480,
+          "target": 95
+        },
+        {
+          "seconds": 300,
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "over-unders-3x9",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 2880,
+      "steps": [
+        {
+          "seconds": 480,
+          "target": 60
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 240,
+          "target": 55
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 240,
+          "target": 55
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 120,
+          "target": 90
+        },
+        {
+          "seconds": 60,
+          "target": 105
+        },
+        {
+          "seconds": 300,
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "aerobic-power-4x4",
+      "revision": 1,
+      "unit": "percent_ftp",
+      "duration_seconds": 2400,
+      "steps": [
+        {
+          "seconds": 600,
+          "target": 60
+        },
+        {
+          "seconds": 240,
+          "target": 108
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 240,
+          "target": 108
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 240,
+          "target": 108
+        },
+        {
+          "seconds": 180,
+          "target": 55
+        },
+        {
+          "seconds": 240,
+          "target": 108
+        },
+        {
+          "seconds": 300,
+          "target": 50
+        }
+      ]
+    },
+    {
+      "id": "easy-fixed-watts",
+      "revision": 1,
+      "unit": "watts",
+      "duration_seconds": 1500,
+      "steps": [
+        {
+          "seconds": 300,
+          "target": 60
+        },
+        {
+          "seconds": 900,
+          "target": 80
+        },
+        {
+          "seconds": 300,
+          "target": 60
+        }
+      ]
+    },
+    {
+      "id": "trainer-checkout",
+      "revision": 1,
+      "unit": "watts",
+      "duration_seconds": 180,
+      "steps": [
+        {
+          "seconds": 60,
+          "target": 60
+        },
+        {
+          "seconds": 60,
+          "target": 80
+        },
+        {
+          "seconds": 60,
+          "target": 60
+        }
+      ]
+    }
+  ]
+}

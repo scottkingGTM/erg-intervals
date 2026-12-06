@@ -1,0 +1,186 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 60;
+    objects = {
+
+/* Begin PBXBuildFile section */
+        B00000000000000000000001 /* IntervalRoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001; };
+        B00000000000000000000002 /* IntervalRoomTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002; };
+        B00000000000000000000003 /* IntervalRoomUI in Frameworks */ = {isa = PBXBuildFile; productRef = D00000000000000000000001; };
+        B00000000000000000000004 /* IntervalRoomCore in Frameworks */ = {isa = PBXBuildFile; productRef = D00000000000000000000002; };
+        B00000000000000000000005 /* IntervalRoom.icns in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000007; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+        F00000000000000000000001 /* IntervalRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/IntervalRoom/IntervalRoomApp.swift; sourceTree = SOURCE_ROOT; };
+        F00000000000000000000002 /* IntervalRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/IntervalRoomCoreTests/IntervalRoomTests.swift; sourceTree = SOURCE_ROOT; };
+        F00000000000000000000003 /* Interval Room.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Interval Room.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+        F00000000000000000000004 /* IntervalRoomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IntervalRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+        F00000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = macOS/Info.plist; sourceTree = SOURCE_ROOT; };
+        F00000000000000000000006 /* IntervalRoom.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS/IntervalRoom.entitlements; sourceTree = SOURCE_ROOT; };
+        F00000000000000000000007 /* IntervalRoom.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = macOS/IntervalRoom.icns; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+        E00000000000000000000001 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B00000000000000000000003); runOnlyForDeploymentPostprocessing = 0; };
+        E00000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (B00000000000000000000004); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+        A00000000000000000000001 = {isa = PBXGroup; children = (F00000000000000000000001, F00000000000000000000005, F00000000000000000000006, F00000000000000000000007, F00000000000000000000002, A00000000000000000000002); sourceTree = "<group>"; };
+        A00000000000000000000002 /* Products */ = {isa = PBXGroup; children = (F00000000000000000000003, F00000000000000000000004); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+        100000000000000000000001 /* IntervalRoom */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = C00000000000000000000002;
+            buildPhases = (E00000000000000000000003, E00000000000000000000001, E00000000000000000000005);
+            buildRules = ();
+            dependencies = ();
+            name = IntervalRoom;
+            packageProductDependencies = (D00000000000000000000001);
+            productName = IntervalRoom;
+            productReference = F00000000000000000000003;
+            productType = "com.apple.product-type.application";
+        };
+        100000000000000000000002 /* IntervalRoomTests */ = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = C00000000000000000000003;
+            buildPhases = (E00000000000000000000004, E00000000000000000000002, E00000000000000000000006);
+            buildRules = ();
+            dependencies = ();
+            name = IntervalRoomTests;
+            packageProductDependencies = (D00000000000000000000002);
+            productName = IntervalRoomTests;
+            productReference = F00000000000000000000004;
+            productType = "com.apple.product-type.bundle.unit-test";
+        };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+        100000000000000000000003 /* Project object */ = {
+            isa = PBXProject;
+            attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1640; };
+            buildConfigurationList = C00000000000000000000001;
+            compatibilityVersion = "Xcode 15.0";
+            developmentRegion = en;
+            hasScannedForEncodings = 0;
+            knownRegions = (en, Base);
+            mainGroup = A00000000000000000000001;
+            packageReferences = (D00000000000000000000003);
+            productRefGroup = A00000000000000000000002;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (100000000000000000000001, 100000000000000000000002);
+        };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+        E00000000000000000000005 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B00000000000000000000005); runOnlyForDeploymentPostprocessing = 0; };
+        E00000000000000000000006 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+        E00000000000000000000003 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B00000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
+        E00000000000000000000004 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B00000000000000000000002); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+        C00000000000000000000004 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                ENABLE_TESTABILITY = YES;
+                MACOSX_DEPLOYMENT_TARGET = 14.0;
+                SDKROOT = macosx;
+                SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+                SWIFT_VERSION = 5.0;
+            };
+            name = Debug;
+        };
+        C00000000000000000000005 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CLANG_ENABLE_MODULES = YES;
+                MACOSX_DEPLOYMENT_TARGET = 14.0;
+                SDKROOT = macosx;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                SWIFT_VERSION = 5.0;
+            };
+            name = Release;
+        };
+        C00000000000000000000006 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_ENTITLEMENTS = macOS/IntervalRoom.entitlements;
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                ENABLE_APP_SANDBOX = YES;
+                INFOPLIST_FILE = macOS/Info.plist;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = org.intervalroom.mac;
+                PRODUCT_NAME = "Interval Room";
+            };
+            name = Debug;
+        };
+        C00000000000000000000007 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_ENTITLEMENTS = macOS/IntervalRoom.entitlements;
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                ENABLE_APP_SANDBOX = YES;
+                INFOPLIST_FILE = macOS/Info.plist;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = org.intervalroom.mac;
+                PRODUCT_NAME = "Interval Room";
+            };
+            name = Release;
+        };
+        C00000000000000000000008 /* Debug */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                GENERATE_INFOPLIST_FILE = YES;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@loader_path/../Frameworks", "@executable_path/../Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = org.intervalroom.mac.tests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+            };
+            name = Debug;
+        };
+        C00000000000000000000009 /* Release */ = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                CODE_SIGN_IDENTITY = "-";
+                CODE_SIGN_STYLE = Manual;
+                GENERATE_INFOPLIST_FILE = YES;
+                LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@loader_path/../Frameworks", "@executable_path/../Frameworks");
+                PRODUCT_BUNDLE_IDENTIFIER = org.intervalroom.mac.tests;
+                PRODUCT_NAME = "$(TARGET_NAME)";
+            };
+            name = Release;
+        };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+        C00000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (C00000000000000000000004, C00000000000000000000005); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        C00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (C00000000000000000000006, C00000000000000000000007); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        C00000000000000000000003 = {isa = XCConfigurationList; buildConfigurations = (C00000000000000000000008, C00000000000000000000009); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+        D00000000000000000000003 /* Local IntervalRoom package */ = {isa = XCLocalSwiftPackageReference; relativePath = "."; };
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+        D00000000000000000000001 = {isa = XCSwiftPackageProductDependency; package = D00000000000000000000003; productName = IntervalRoomUI; };
+        D00000000000000000000002 = {isa = XCSwiftPackageProductDependency; package = D00000000000000000000003; productName = IntervalRoomCore; };
+/* End XCSwiftPackageProductDependency section */
+    };
+    rootObject = 100000000000000000000003;
+}
