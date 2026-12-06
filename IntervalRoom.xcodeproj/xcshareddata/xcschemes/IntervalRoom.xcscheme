@@ -3,7 +3,7 @@
   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
     <BuildActionEntries>
       <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
-        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000001" BuildableName="Interval Room.app" BlueprintName="IntervalRoom" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000001" BuildableName="ERG Intervals.app" BlueprintName="IntervalRoom" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
       </BuildActionEntry>
       <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000002" BuildableName="IntervalRoomTests.xctest" BlueprintName="IntervalRoomTests" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
@@ -19,12 +19,12 @@
   </TestAction>
   <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
     <BuildableProductRunnable runnableDebuggingMode="0">
-      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000001" BuildableName="Interval Room.app" BlueprintName="IntervalRoom" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
+      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000001" BuildableName="ERG Intervals.app" BlueprintName="IntervalRoom" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
     </BuildableProductRunnable>
   </LaunchAction>
   <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES">
     <BuildableProductRunnable runnableDebuggingMode="0">
-      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000001" BuildableName="Interval Room.app" BlueprintName="IntervalRoom" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
+      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="100000000000000000000001" BuildableName="ERG Intervals.app" BlueprintName="IntervalRoom" ReferencedContainer="container:IntervalRoom.xcodeproj"/>
     </BuildableProductRunnable>
   </ProfileAction>
   <AnalyzeAction buildConfiguration="Debug"/>

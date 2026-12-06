@@ -119,7 +119,7 @@ public final class RideStore {
             guard sqlite3_step(cursor) == SQLITE_ROW else { throw databaseError() }
             return sqlite3_column_int(cursor, 0)
         }
-        guard version <= 2 else { throw StoreError("This history requires a newer version of Interval Room.") }
+        guard version <= 2 else { throw StoreError("This history requires a newer version of ERG Intervals.") }
         if version < 1 {
             try transaction {
                 try execute("""

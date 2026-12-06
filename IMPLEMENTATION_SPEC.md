@@ -1,4 +1,4 @@
-# Interval Room for macOS
+# ERG Intervals for macOS
 ## Coding-agent implementation brief · v1
 
 **Build a native, offline Mac app that runs timed power workouts on a Wahoo KICKR CORE, records the ride, and estimates cycling FTP.** Ridgeline is the name of the ride-screen design. The rider chooses a workout, pedals, watches the time until recovery, and reviews the result afterward. Deliver a working macOS project with a deterministic simulated trainer and a real Bluetooth adapter.

@@ -16,7 +16,7 @@
 /* Begin PBXFileReference section */
         F00000000000000000000001 /* IntervalRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/IntervalRoom/IntervalRoomApp.swift; sourceTree = SOURCE_ROOT; };
         F00000000000000000000002 /* IntervalRoomTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/IntervalRoomCoreTests/IntervalRoomTests.swift; sourceTree = SOURCE_ROOT; };
-        F00000000000000000000003 /* Interval Room.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Interval Room.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+        F00000000000000000000003 /* ERG Intervals.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ERG Intervals.app"; sourceTree = BUILT_PRODUCTS_DIR; };
         F00000000000000000000004 /* IntervalRoomTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IntervalRoomTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
         F00000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = macOS/Info.plist; sourceTree = SOURCE_ROOT; };
         F00000000000000000000006 /* IntervalRoom.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS/IntervalRoom.entitlements; sourceTree = SOURCE_ROOT; };
@@ -123,7 +123,7 @@
                 INFOPLIST_FILE = macOS/Info.plist;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = org.intervalroom.mac;
-                PRODUCT_NAME = "Interval Room";
+                PRODUCT_NAME = "ERG Intervals";
             };
             name = Debug;
         };
@@ -137,7 +137,7 @@
                 INFOPLIST_FILE = macOS/Info.plist;
                 LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
                 PRODUCT_BUNDLE_IDENTIFIER = org.intervalroom.mac;
-                PRODUCT_NAME = "Interval Room";
+                PRODUCT_NAME = "ERG Intervals";
             };
             name = Release;
         };

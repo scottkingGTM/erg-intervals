@@ -55,7 +55,7 @@ struct RoomMenu: View {
                     .foregroundStyle(RideColors.amber)
                     .accessibilityHidden(true)
                 if !compact {
-                    Text("Interval Room")
+                    Text("ERG Intervals")
                         .font(.system(size: 21, design: .serif))
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
@@ -63,7 +63,7 @@ struct RoomMenu: View {
             }
             .padding(.top, 24)
             .padding(.bottom, 26)
-            .accessibilityLabel("Interval Room")
+            .accessibilityLabel("ERG Intervals")
 
             Rectangle().fill(MenuColors.line).frame(height: 1)
                 .padding(.bottom, 16)

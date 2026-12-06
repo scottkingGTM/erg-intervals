@@ -24,7 +24,7 @@ enum IntervalRoomEntry {
 
 private struct IntervalRoomApp: App {
     var body: some Scene {
-        Window("Interval Room", id: "main") {
+        Window("ERG Intervals", id: "main") {
             IntervalRoomRoot()
         }
         .defaultSize(width: 1200, height: 720)

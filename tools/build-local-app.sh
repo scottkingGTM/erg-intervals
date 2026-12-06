@@ -4,10 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 swift build --product IntervalRoom "$@"
 products="$(swift build --show-bin-path "$@")"
-destination="$PWD/.build/Interval Room.app"
+destination="$PWD/.build/ERG Intervals.app"
 staging="$(mktemp -d "$PWD/.build/app-stage.XXXXXX")"
 trap 'rm -rf "$staging"' EXIT
-bundle="$staging/Interval Room.app"
+bundle="$staging/ERG Intervals.app"
 
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 cp "$products/IntervalRoom" "$bundle/Contents/MacOS/IntervalRoom"

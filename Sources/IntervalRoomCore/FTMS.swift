@@ -258,7 +258,7 @@ private final class Driver: NSObject, CBCentralManagerDelegate, CBPeripheralDele
             emit(.status(.unavailable("Bluetooth is off. Turn it on, then search again.")))
         case .unauthorized:
             removePeripheral()
-            emit(.status(.unavailable("Bluetooth access denied. Allow Interval Room in Privacy & Security.")))
+            emit(.status(.unavailable("Bluetooth access denied. Allow ERG Intervals in Privacy & Security.")))
         case .unsupported:
             removePeripheral()
             emit(.status(.unavailable("Bluetooth LE is unavailable on this Mac.")))

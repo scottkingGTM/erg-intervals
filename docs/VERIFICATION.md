@@ -14,7 +14,7 @@ The live Metal view averaged 30.0 draw callbacks per second on an Apple M5 at 24
 |---|---|
 | `python3 tools/check_catalog.py` | Passed eight presets. |
 | `tools/build-local-app.sh --disable-sandbox -j 4` | Built the native app with SwiftPM. The command sandbox required workspace-local Swift and Clang module caches. |
-| `codesign --verify --strict ".build/Interval Room.app"` | Passed. |
+| `codesign --verify --strict ".build/ERG Intervals.app"` | Passed. |
 | `bash .build/verification/run.sh` | Passed 12 scenarios in the workspace's local assertion runner. |
 | `xcodebuild -project IntervalRoom.xcodeproj -scheme IntervalRoom -destination 'platform=macOS' test` | Requires full Xcode on the build host. |
 

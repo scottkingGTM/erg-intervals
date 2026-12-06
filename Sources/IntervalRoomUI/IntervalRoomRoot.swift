@@ -16,7 +16,7 @@ public struct IntervalRoomRoot: View {
                 RoomView(model: model)
             } else if let startupError = startup.error {
                 VStack(alignment: .leading, spacing: 24) {
-                    MenuHeading("Interval Room", symbol: "mountain.2")
+                    MenuHeading("ERG Intervals", symbol: "mountain.2")
                     MenuPanel {
                         Text("History could not open").font(.title2)
                         Text(startupError).foregroundStyle(RideColors.sage)
@@ -261,7 +261,7 @@ struct RoomView: View {
         .sheet(isPresented: $model.trainerSheet) {
             TrainerSheet(model: model, largeType: $largeType)
         }
-        .alert("Interval Room", isPresented: Binding(get: { model.error != nil }, set: {
+        .alert("ERG Intervals", isPresented: Binding(get: { model.error != nil }, set: {
             if !$0 { model.error = nil }
         })) { Button("OK", role: .cancel) {} } message: {
             Text(model.error ?? "")
